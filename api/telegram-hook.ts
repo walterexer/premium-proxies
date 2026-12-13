@@ -2,24 +2,24 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
 import { Telegraf } from "telegraf";
 
 // Environment variables
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const webhookUrl = process.env.WEBHOOK_URL;
+const BOT_TOKEN = process.env.BOT_TOKEN; // Replace with your bot token
 ///api.telegram.org/bot{token}/setWebhook?url={url}/api/telegram-hook?secret_hash=32e58fbahey833349df3383dc910e180
 //api.telegram.org/bot{token}setWebhook?url=https://mobile-proxies.vercel.app/api/telegram-hook?secret_hash=32e58fbahey833349df3383dc910e180
 
 const bot = new Telegraf(BOT_TOKEN);
 
-// start handler
+// Handle the /start command
 export async function handleStartCommand(ctx) {
   const COMMAND = "/start";
-  const channelUrl = "t.me/rocketproxxx";
-  const targetUrl = "t.me/+7hGJZIL4L4AyZWQx";
+  const channelUrl = "t.me/flashproxies11";
+  const targetUrl = "t.me/+LiZTmcPl0kcyNTI0";
 
   // Welcome message with Markdown formatting
   const reply = `
 [
-Your gateway to rising higher, thinking bigger, and moving faster toward success, offering elite insights, high energy motivation, and wealth-driven strategies for those who refuse to settle, with all 2026 paying methods posted for free, including using spammed banking credentials for transactions or withdrawals, creating accounts with spammed or synthetic identities to launder funds, exploiting Cash App vulnerabilities for unauthorized transactions, manipulating PayPal's system with spammed accounts or credentials, and using batches of spammed credit card information and pins for swiping.](${targetUrl})
-
+Finding legit bank logs is not luck. Cashing it out is skill. Our channel is where you learn that skill. 
+We're focused exclusively on the methods to move money from any account into your pocket, cleanly and permanently. 
+This is the knowledge that turns access into wealth. Click the link to get started.](${targetUrl})
 `;
 
   try {
@@ -29,7 +29,7 @@ Your gateway to rising higher, thinking bigger, and moving faster toward success
         inline_keyboard: [
           [
             {
-              text: "All VPNs/Proxies posted Here",
+              text: "Join Apex VPNS & Proxies",
               url: channelUrl,
             },
           ]
@@ -57,7 +57,7 @@ export async function sendImageCommand(ctx) {
       type: "photo",
       media:
         "https://raw.githubusercontent.com/walterexer/mobile-proxies/main/photo_4954474883563851092_y.jpeg",
-    },      
+    }
     
   ];
   // Send image first
@@ -77,6 +77,7 @@ export default async (req: VercelRequest, res: VercelResponse) => {
     const { body, query } = req;
 
     if (query.setWebhook === "true") {
+      const webhookUrl = `${process.env.WEBHOOK_URL}`;
       const success = await bot.telegram.setWebhook(webhookUrl);
       // console.log("Webchook set:", webhookUrl, success);
       return res.status(200).send("OK");
